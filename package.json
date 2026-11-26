@@ -1,0 +1,17 @@
+{
+  "name": "interview-prep-notes",
+  "version": "1.0.0",
+  "description": "JavaScript, Node.js, React & Next.js important topics and interview questions",
+  "scripts": {
+    "build:docs": "node scripts/build-docs.js",
+    "check:docs": "node scripts/build-docs.js --check"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "opossum": "^10.0.0"
+  },
+  "private": true
+}

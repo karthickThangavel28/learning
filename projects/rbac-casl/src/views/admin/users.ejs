@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<h1>Users</h1>
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Roles</th></tr></thead>
+    <tbody>
+    <% users.forEach(u => { const has = u.roles.map(r => r.name); %>
+      <tr>
+        <td><%= u.name %></td>
+        <td><%= u.email %></td>
+        <td>
+          <form method="post" action="/admin/users/<%= u._id %>/roles" class="roles-form">
+            <% roles.forEach(r => { %>
+              <label class="check"><input type="checkbox" name="roles" value="<%= r.name %>" <%= has.includes(r.name) ? 'checked' : '' %>> <%= r.name %></label>
+            <% }) %>
+            <button class="btn btn-sm">Save</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>

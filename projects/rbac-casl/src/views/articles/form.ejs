@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h1><%= title %></h1>
+  <form method="post" action="<%= action %>" class="stack">
+    <label>Title <input name="title" value="<%= article.title || '' %>" required></label>
+    <label>Body <textarea name="body" rows="8"><%= article.body || '' %></textarea></label>
+    <label class="check"><input type="checkbox" name="published" <%= article.published ? 'checked' : '' %>> Published</label>
+    <div class="actions">
+      <button class="btn">Save</button>
+      <a class="btn btn-ghost" href="/">Cancel</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

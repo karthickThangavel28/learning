@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+<div class="row">
+  <h1><%= isNew ? 'New role' : 'Edit role' %></h1>
+  <a href="/admin/roles">← All roles</a>
+</div>
+
+<form method="post" action="<%= action %>" id="role-form" class="stack">
+  <section class="card stack">
+    <div class="grid2">
+      <label>Name
+        <input name="name" value="<%= role.name %>" required pattern="[a-zA-Z0-9_\-]{2,32}" placeholder="e.g. moderator"
+               <%= locked ? 'readonly title="This role can\'t be renamed"' : '' %>>
+      </label>
+      <label>Description <input name="description" value="<%= role.description || '' %>" placeholder="What is this role for?"></label>
+    </div>
+  </section>
+
+  <div class="row">
+    <h2>Permissions</h2>
+    <button type="button" class="btn btn-sm btn-ghost" id="add-rule">+ Add rule</button>
+  </div>
+  <p class="muted">Rules are checked together: anything not allowed is denied, and a <b>Deny</b> rule overrides an Allow rule listed above it.</p>
+
+  <div id="rules"></div>
+  <p id="no-rules" class="card muted" hidden>No rules yet — users with only this role can do nothing. Click <b>+ Add rule</b>.</p>
+
+  <input type="hidden" name="permissions" id="permissions">
+  <div class="actions">
+    <button class="btn"><%= isNew ? 'Create role' : 'Save role' %></button>
+    <a class="btn btn-ghost" href="/admin/roles">Cancel</a>
+  </div>
+</form>
+
+<template id="rule-tpl">
+  <section class="card rule">
+    <div class="row">
+      <div class="row-left">
+        <select data-k="effect" aria-label="Allow or deny">
+          <option value="allow">Allow</option>
+          <option value="deny">Deny</option>
+        </select>
+        <select data-k="subject" aria-label="Subject"></select>
+      </div>
+      <button type="button" class="btn btn-sm btn-ghost" data-k="remove" title="Remove rule">✕ Remove</button>
+    </div>
+
+    <fieldset>
+      <legend>Actions</legend>
+      <div class="chips" data-k="actions"></div>
+    </fieldset>
+
+    <div data-k="scope-wrap">
+      <label>Applies to
+        <select data-k="scope"></select>
+      </label>
+      <label data-k="custom-wrap" hidden>Custom conditions (MongoDB query, <code>${user._id}</code> = current user)
+        <textarea data-k="custom" rows="3" class="mono" placeholder='{ "published": true }'></textarea>
+      </label>
+    </div>
+
+    <details data-k="fields-wrap">
+      <summary>Limit to specific fields <span class="muted" data-k="fields-count"></span></summary>
+      <div class="chips" data-k="fields"></div>
+    </details>
+
+    <p class="preview" data-k="preview"></p>
+    <p class="field-error" data-k="error" hidden></p>
+  </section>
+</template>
+
+<script type="application/json" id="role-data"><%- JSON.stringify({ catalog, permissions: role.permissions || [] }).replace(/</g, '\\u003c') %></script>
+<script src="/role-builder.js"></script>
+<%- include('../partials/footer') %>

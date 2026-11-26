@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<h1>My permissions</h1>
+<p class="muted">The CASL rules built for you from your role(s), with <code>${user._id}</code> already filled in.</p>
+<div class="card table-wrap">
+  <table>
+    <thead><tr><th></th><th>Action</th><th>Subject</th><th>Conditions</th><th>Fields</th></tr></thead>
+    <tbody>
+    <% rules.forEach(r => { %>
+      <tr>
+        <td><span class="pill <%= r.inverted ? 'draft' : 'pub' %>"><%= r.inverted ? 'cannot' : 'can' %></span></td>
+        <td><code><%= [].concat(r.action).join(', ') %></code></td>
+        <td><code><%= [].concat(r.subject).join(', ') %></code></td>
+        <td><code><%= r.conditions ? JSON.stringify(r.conditions) : '—' %></code></td>
+        <td><code><%= r.fields ? [].concat(r.fields).join(', ') : 'all' %></code></td>
+      </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/footer') %>

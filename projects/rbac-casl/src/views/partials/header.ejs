@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · RBAC Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">RBAC Demo</a>
+  <nav>
+    <a href="/">Articles</a>
+    <% if (can('read', 'Role')) { %><a href="/admin/roles">Roles</a><% } %>
+    <% if (can('assign', 'Role')) { %><a href="/admin/users">Users</a><% } %>
+  </nav>
+  <div class="who">
+    <% if (currentUser) { %>
+      <a href="/me" title="My permissions"><%= currentUser.name %></a>
+      <% currentUser.roles.forEach(r => { %><span class="badge badge-<%= r.name %>"><%= r.name %></span><% }) %>
+      <form method="post" action="/logout" class="inline"><button class="link">Log out</button></form>
+    <% } else { %>
+      <span class="muted">Guest</span>
+      <a class="btn btn-sm" href="/login">Log in</a>
+    <% } %>
+  </div>
+</header>
+<main class="container">
+<% if (typeof msg !== 'undefined' && msg) { %><div class="alert ok"><%= msg %></div><% } %>
+<% if (typeof error !== 'undefined' && error) { %><div class="alert err"><%= error %></div><% } %>

@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<div class="row">
+  <h1>Articles</h1>
+  <% if (can('create', 'Article')) { %><a class="btn" href="/articles/new">+ New article</a><% } %>
+</div>
+<p class="muted">Only articles your role may <b>read</b> are fetched from MongoDB. Buttons appear only when CASL allows the action.</p>
+
+<% if (!articles.length) { %>
+  <div class="card muted">No articles visible to you.</div>
+<% } %>
+<% articles.forEach(a => { %>
+  <article class="card">
+    <div class="row">
+      <h2><%= a.title %></h2>
+      <span class="pill <%= a.published ? 'pub' : 'draft' %>"><%= a.published ? 'Published' : 'Draft' %></span>
+    </div>
+    <p><%= a.body %></p>
+    <div class="row">
+      <small class="muted">by <%= a.authorInfo ? a.authorInfo.name : 'unknown' %> · <%= a.createdAt.toLocaleDateString() %></small>
+      <div class="actions">
+        <% if (can('update', a)) { %><a class="btn btn-sm btn-ghost" href="/articles/<%= a._id %>/edit">Edit</a><% } %>
+        <% if (can('delete', a)) { %>
+          <form method="post" action="/articles/<%= a._id %>/delete" class="inline" onsubmit="return confirm('Delete this article?')">
+            <button class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </article>
+<% }) %>
+<%- include('../partials/footer') %>

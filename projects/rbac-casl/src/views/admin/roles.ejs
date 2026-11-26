@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<div class="row">
+  <h1>Roles</h1>
+  <% if (can('create', 'Role')) { %><a class="btn" href="/admin/roles/new">+ New role</a><% } %>
+</div>
+<p class="muted">Roles and their rules are stored in MongoDB. Changes apply on each user's next request — no restart needed.</p>
+
+<% roles.forEach(r => { const isProtected = protectedRoles.includes(r.name); %>
+  <section class="card">
+    <div class="row">
+      <div class="row-left">
+        <span class="badge badge-<%= r.name %>"><%= r.name %></span>
+        <% if (isProtected) { %><span class="pill neutral" title="Can't be renamed or deleted">protected</span><% } %>
+        <small class="muted"><%= r.userCount %> user<%= r.userCount === 1 ? '' : 's' %></small>
+      </div>
+      <div class="actions">
+        <% if (can('update', 'Role')) { %><a class="btn btn-sm btn-ghost" href="/admin/roles/<%= r._id %>/edit">Edit</a><% } %>
+        <% if (can('create', 'Role')) { %><a class="btn btn-sm btn-ghost" href="/admin/roles/new?from=<%= r._id %>">Clone</a><% } %>
+        <% if (can('delete', 'Role') && !isProtected) { %>
+          <form method="post" action="/admin/roles/<%= r._id %>/delete" class="inline"
+                onsubmit="return confirm('Delete role <%= r.name %>?')">
+            <button class="btn btn-sm btn-danger" <%= r.userCount ? 'disabled title="Assigned to users"' : '' %>>Delete</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+    <% if (r.description) { %><p class="muted"><%= r.description %></p><% } %>
+    <% if (!r.permissions.length) { %>
+      <p class="muted"><em>No rules — users with only this role can do nothing.</em></p>
+    <% } else { %>
+      <ul class="rules">
+        <% r.permissions.forEach(p => { %>
+          <li class="<%= p.inverted ? 'deny' : 'allow' %>"><%= describeRule(p) %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </section>
+<% }) %>
+<%- include('../partials/footer') %>

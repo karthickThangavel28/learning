@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<section class="card narrow">
+  <h1>Log in</h1>
+  <form method="post" action="/login" class="stack">
+    <input type="hidden" name="next" value="<%= next %>">
+    <label>Email <input type="email" name="email" value="<%= email %>" required autofocus></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button class="btn">Log in</button>
+  </form>
+  <p class="muted">No account? <a href="/register">Sign up</a> (new users get the <b>viewer</b> role).</p>
+</section>
+
+<section class="card narrow">
+  <h2>Demo accounts</h2>
+  <p class="muted">One click to log in as each role.</p>
+  <div class="demo">
+    <% [['admin','Full access'],['editor','Own articles'],['viewer','Published only']].forEach(([r, d]) => { %>
+      <form method="post" action="/login">
+        <input type="hidden" name="email" value="<%= r %>@example.com">
+        <input type="hidden" name="password" value="<%= r %>123">
+        <input type="hidden" name="next" value="<%= next %>">
+        <button class="btn btn-ghost"><span class="badge badge-<%= r %>"><%= r %></span> <small><%= d %></small></button>
+      </form>
+    <% }) %>
+  </div>
+</section>
+<%- include('partials/footer') %>
